@@ -66,10 +66,16 @@ body.touch #touch{display:flex;}
 <div id="wrap"><canvas id="cv" width="960" height="540"></canvas></div>
 <div id="ui"></div>
 <div id="touch">
-<div class="grp"><button data-touch="left">◀</button><button data-touch="right">▶</button><button data-touch="jump">▲</button></div>
-<div class="grp"><button data-touch="punch">P</button><button data-touch="kick">K</button><button data-touch="uppercut">U</button><button data-touch="fire">F</button></div>
+  <div id="joystick-zone">
+    <div id="joystick-base"><div id="joystick-knob"></div></div>
+  </div>
+  <div class="grp">
+    <button data-touch="punch">P</button>
+    <button data-touch="kick">K</button>
+    <button data-touch="uppercut">U</button>
+    <button data-touch="fire">F</button>
+  </div>
 </div>
-<div id="rotate-hint">↻ ROTATE TO LANDSCAPE FOR BEST EXPERIENCE</div>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),ui=document.getElementById('ui'),rotateHint=document.getElementById('rotate-hint');
 const W=960,H=540,GROUND=490,COLS=10,ROWS=6,BOX=60,GRID_LEFT=(W-COLS*BOX)/2;
