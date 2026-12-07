@@ -152,8 +152,52 @@ const KEYMAP={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowup:'ju
 function press(action){if(mode!=='playing')return;if(player.stunT>0)return;if(action==='jump'){if(!player.airborne){player.vy=-730;player.airborne=true;player.airTime=0;}}else if(action==='punch')tryAttack('punch');else if(action==='kick')tryAttack('kick');else if(action==='uppercut')tryAttack('uppercut');else if(action==='fire')trySpecial();}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(!keys[k]){const a=KEYMAP[k];if(a)press(a);}keys[k]=true;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
-document.querySelectorAll('#touch button').forEach(btn=>{const act=btn.dataset.touch;const down=e=>{e.preventDefault();if(act==='left')keys['arrowleft']=true;else if(act==='right')keys['arrowright']=true;else press(act);};const up=e=>{e.preventDefault();if(act==='left')keys['arrowleft']=false;else if(act==='right')keys['arrowright']=false;};btn.addEventListener('touchstart',down,{passive:false});btn.addEventListener('touchend',up,{passive:false});btn.addEventListener('touchcancel',up,{passive:false});btn.addEventListener('mousedown',down);btn.addEventListener('mouseup',up);btn.addEventListener('mouseleave',up);});
-function canvasCoords(e){const rect=cv.getBoundingClientRect();return{x:(e.clientX-rect.left)*(cv.width/rect.width),y:(e.clientY-rect.top)*(cv.height/rect.height)};}
+// --- Joystick Logic ---
+const jZone = document.getElementById('joystick-zone');
+const jBase = document.getElementById('joystick-base');
+const jKnob = document.getElementById('joystick-knob');
+let jActive = false, jStartX = 0, jStartY = 0;
+
+jZone.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const touch = e.changedTouches[0];
+  jActive = true;
+  jStartX = touch.clientX; jStartY = touch.clientY;
+  jBase.style.display = 'block';
+  jBase.style.left = jStartX + 'px'; 
+  jBase.style.bottom = (window.innerHeight - jStartY) + 'px';
+  jKnob.style.transform = 'translate(-50%, -50%)';
+}, {passive:false});
+
+jZone.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (!jActive) return;
+  const touch = e.changedTouches[0];
+  let dx = touch.clientX - jStartX, dy = touch.clientY - jStartY;
+  const maxDist = 35, dist = Math.hypot(dx, dy);
+  if (dist > maxDist) { dx = (dx / dist) * maxDist; dy = (dy / dist) * maxDist; }
+  jKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  
+  keys['arrowleft'] = dx < -15;
+  keys['arrowright'] = dx > 15;
+  if (dy < -20 && !player.airborne) { press('jump'); }
+}, {passive:false});
+
+const jEnd = e => {
+  e.preventDefault(); jActive = false;
+  jBase.style.display = 'none';
+  keys['arrowleft'] = false; keys['arrowright'] = false;
+};
+jZone.addEventListener('touchend', jEnd);
+jZone.addEventListener('touchcancel', jEnd);
+
+// --- Action Buttons ---
+document.querySelectorAll('#touch button').forEach(btn => {
+  const act = btn.dataset.touch;
+  const down = e => { e.preventDefault(); press(act); };
+  btn.addEventListener('touchstart', down, {passive:false});
+  btn.addEventListener('mousedown', down);
+});function canvasCoords(e){const rect=cv.getBoundingClientRect();return{x:(e.clientX-rect.left)*(cv.width/rect.width),y:(e.clientY-rect.top)*(cv.height/rect.height)};}
 cv.addEventListener('mousemove',e=>{if(!mouse.active)return;const p=canvasCoords(e);mouse.x=p.x;mouse.y=p.y;});
 cv.addEventListener('mousedown',e=>{if(!mouse.active||mode!=='playing')return;if(e.button===0){mouse.downT=performance.now();mouse.downX=e.clientX;mouse.downY=e.clientY;mouse.held=true;}else if(e.button===2){e.preventDefault();press('jump');}else if(e.button===1){e.preventDefault();press('kick');}});
 cv.addEventListener('mouseup',e=>{if(!mouse.active)return;if(e.button===0){const wasHeld=mouse.held;mouse.held=false;if(!wasHeld||mode!=='playing')return;if(player.stunT>0)return;const dt=performance.now()-mouse.downT,dist=Math.hypot(e.clientX-mouse.downX,e.clientY-mouse.downY);if(dt<220&&dist<14){const p=canvasCoords(e);mouse.x=p.x;mouse.y=p.y;player.facing=p.x<player.x?-1:1;if(p.y<player.y-140)tryAttack('uppercut');else tryAttack('punch');}}});
