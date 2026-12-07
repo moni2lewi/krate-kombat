@@ -69,7 +69,6 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-  const firebaseConfig = {
     const firebaseConfig = {
     apiKey: "AIzaSyDnghyNY-RATX6DKvFkRruoL1KCYCVC6mk",
     authDomain: "krate-kombat.firebaseapp.com",
@@ -78,7 +77,6 @@
     messagingSenderId: "828956979918",
     appId: "1:828956979918:web:d626870d699fd71557969f"
   };
-  try {
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     window.FirebaseDB = { db, collection, addDoc, getDocs, query, orderBy, limit };
