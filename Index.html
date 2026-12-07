@@ -50,12 +50,15 @@ body.touch .btn-small[data-action="toggle-mouse"]{display:none;}
 .miniFighter{width:44px;height:44px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,180,60,.4);transition:transform .08s,border-color .08s;touch-action:manipulation;}
 .miniFighter:hover{transform:scale(1.1);border-color:#ffd76a;}
 .miniFighter.selected{border-color:#7ef0a8;box-shadow:0 0 14px rgba(126,240,168,.7);}
-#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));box-sizing:border-box;pointer-events:none;z-index:20;}
+#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:10px 14px;padding-bottom:max(20px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));box-sizing:border-box;pointer-events:none;z-index:20;}
 #touch .grp{display:flex;gap:10px;pointer-events:auto;align-items:flex-end;}
 #touch button{width:clamp(52px,13vw,68px);height:clamp(52px,13vw,68px);border-radius:50%;border:2px solid rgba(255,200,80,.55);background:rgba(30,12,20,.62);color:#ffd76a;font-family:'Impact',sans-serif;font-size:clamp(16px,4.5vw,20px);letter-spacing:1px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);touch-action:none;transition:transform .08s,background .08s;}
 #touch button:active{background:rgba(255,170,40,.4);transform:scale(.94);}
 #touch button.ready{border-color:#ffd76a;animation:touchPulse .8s ease-in-out infinite;}
 @keyframes touchPulse{0%,100%{box-shadow:0 0 0 rgba(255,215,106,0);}50%{box-shadow:0 0 22px rgba(255,215,106,0.9);}}
+#joystick-zone{position:absolute;left:0;bottom:0;width:45vw;height:200px;pointer-events:auto;touch-action:none;z-index:21;}
+#joystick-base{position:absolute;left:80px;bottom:80px;width:110px;height:110px;border-radius:50%;background:rgba(30,12,20,.6);border:2px solid rgba(255,200,80,.5);transform:translate(-50%,50%);display:none;backdrop-filter:blur(2px);}
+#joystick-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(255,215,106,.8);border:2px solid #ffd76a;transform:translate(-50%,-50%);box-shadow:0 0 15px rgba(255,180,60,.6);}
 body.touch #touch{display:flex;}
 #rotate-hint{position:fixed;top:0;left:0;right:0;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:rgba(255,90,40,0.92);color:#fff;font-family:'Impact',sans-serif;font-size:13px;letter-spacing:1.5px;text-align:center;z-index:30;display:none;pointer-events:none;}
 @media (max-width:720px){#ui h1{font-size:42px;letter-spacing:2px;}#ui h2{font-size:26px;}#ui p{font-size:13px;}.btn{font-size:20px;padding:10px 32px;}.fighterCard{width:148px;}.perkCard{width:148px;}.gradeBox{font-size:48px;}.stats div span{font-size:18px;}.miniFighter{width:38px;height:38px;}}
